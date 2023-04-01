@@ -10,4 +10,7 @@ Imagine that you want to add a new file format called FOOBAR, abbreviated FOO.
 
 3. In io.py, make sure that the file extension (e.g. ".foo") will create a FOOBARParser or FOOBARSaver during file loading/saving.
 
-4. Write tests for each method in your parser and saver, particularly `parse(...)` and `parse_line(...)`.
+4. In mainwindow.py, ensure that the filter to select which file format to use when saving contains your format. At the time of writing, there is a line that reads:
+`new_path, _ = QtWidgets.QFileDialog.getSaveFileName(self, self.tr('Save'), filter= 'LAMMPS (*.data);;PDB (*.pdb);;GROMACS (*.gro);;XYZ (*.xyz)')`. You would need to add `;;FOOBAR (*.foo)` near the end.
+
+5. Write tests for each method in your parser and saver, particularly `parse(...)` and `parse_line(...)`.
